@@ -93,7 +93,7 @@ export default function TrackDetail() {
     track
       ? {
           title: track.title,
-          description: `${track.description.slice(0, 140)} — Available for sync licensing from Conduct Alchemy.`,
+          description: track.description.slice(0, 140),
           ogImage: track.coverArtUrl || "/opengraph.jpg",
           canonical: `https://conductalchemy.com/music/${track.slug || track.id}`,
           type: "music.song",
@@ -274,7 +274,7 @@ export default function TrackDetail() {
               />
             </div>
 
-            {/* Video section — YouTube "Watch" button always visible; embed only when unlocked/public */}
+            {/* Video section — external links and embeds require public or unlocked access */}
             {track.videoUrl && (
               <div className="mb-16">
                 <h2 className={`text-xs font-sans tracking-[0.2em] uppercase mb-6 ${art ? "text-[#1a1510]/50" : "text-muted-foreground"}`}>Video</h2>
@@ -293,8 +293,8 @@ export default function TrackDetail() {
                   </div>
                 )}
 
-                {/* "Watch on YouTube" external link — always visible when YouTube URL present */}
-                {isYouTube && (
+                {/* "Watch on YouTube" external link */}
+                {(!isPrivate || unlocked) && isYouTube && (
                   <a
                     href={track.videoUrl}
                     target="_blank"
@@ -314,7 +314,7 @@ export default function TrackDetail() {
                 )}
 
                 {/* External link for other embeddable platforms (not YouTube) */}
-                {videoPlatform && !isYouTube && (
+                {(!isPrivate || unlocked) && videoPlatform && !isYouTube && (
                   <a
                     href={track.videoUrl}
                     target="_blank"
